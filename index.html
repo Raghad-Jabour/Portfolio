@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghad Jabbour | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d0909; 
+            --nav-color: #1a1515;
+            --text-light: #f3f4f6;
+            --accent-pink: #D4A1A1;
+        }
+
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-light); 
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        a, button, .glass-card, .profile-img-container, .edu-card, img, .btn-social, .nav-link, iframe {
+            cursor: pointer;
+        }
+
+        .nav-custom { background-color: var(--nav-color); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+        }
+
+        .edu-card { transition: all 0.5s ease; border-left: 0px solid transparent; }
+        .edu-card:hover { transform: scale(1.02); border-left: 8px solid var(--accent-pink); }
+
+        .section-header {
+            display: inline-block;
+            border-bottom: 4px solid var(--accent-pink);
+            padding-bottom: 8px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--accent-pink);
+        }
+
+        .profile-img-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid var(--nav-color);
+            overflow: hidden;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.9);
+            margin: 2rem auto;
+            transition: all 0.5s ease;
+        }
+        .profile-img-container:hover { transform: scale(1.1) rotate(3deg); border-color: var(--accent-pink); }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .video-container iframe { width: 100%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .video-vertical iframe { aspect-ratio: 9/16; max-height: 550px; }
+        .video-horizontal iframe { aspect-ratio: 16/9; }
+
+        .btn-social {
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+        }
+        .btn-social:hover { background: var(--accent-pink); color: #1a1212; transform: scale(1.05); }
+
+        .lang-star-card {
+            background: rgba(212, 161, 161, 0.05);
+            border: 1px solid rgba(212, 161, 161, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .star-active { color: #D4A1A1; margin: 0 2px; }
+        .star-inactive { color: rgba(255,255,255,0.1); margin: 0 2px; }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+        }
+        #lightbox img { max-width: 90%; max-height: 85%; border: 3px solid white; border-radius: 10px; }
+
+        /* Multicolored Name Styles */
+        .char-1 { color: #D4A1A1; } /* Rose Gold */
+        .char-2 { color: #F3E5F5; } /* Off White */
+        .char-3 { color: #E1BEE7; } /* Soft Lavender */
+        .char-4 { color: #FFCDD2; } /* Pale Pink */
+        .char-5 { color: #BDBDBD; } /* Silver */
+        .char-6 { color: #D4A1A1; }
+    </style>
+</head>
+<body>
+
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="" alt="Full size">
+    </div>
+
+    <nav class="fixed w-full z-50 nav-custom text-white shadow-2xl">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-black tracking-widest">RAGHAD JABBOUR</h1>
+            <div class="space-x-8 flex font-bold text-sm tracking-widest">
+                <a href="#about" class="nav-link hover:text-pink-300 transition">ABOUT</a>
+                <a href="#experience" class="nav-link hover:text-pink-300 transition">CV</a>
+                <a href="#works" class="nav-link hover:text-pink-300 transition">PORTFOLIO</a>
+                <a href="#contact" class="nav-link hover:text-pink-300 transition">CONTACT</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="about" class="pt-32 pb-10 px-6 text-center">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl md:text-7xl font-black mb-2 tracking-tighter" data-aos="fade-down">
+                <span class="char-1">R</span><span class="char-2">A</span><span class="char-3">G</span><span class="char-4">H</span><span class="char-5">A</span><span class="char-6">D</span>
+                <span class="char-2">J</span><span class="char-1">A</span><span class="char-3">B</span><span class="char-4">B</span><span class="char-5">O</span><span class="char-2">U</span><span class="char-1">R</span>
+            </h2>
+            <div class="profile-img-container" data-aos="zoom-in" onclick="openLightbox('profile.jpg')">
+                <img src="profile.jpg" alt="Raghad Jabbour">
+            </div>
+            <p class="text-2xl font-bold text-pink-200 uppercase tracking-widest mb-10" data-aos="fade-up">Media Producer & Journalist</p>
+        </div>
+    </header>
+
+    <section class="py-10 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+            <div class="glass-card p-10" data-aos="fade-right">
+                <h3 class="text-2xl font-bold mb-6 italic text-pink-200">Contact Details</h3>
+                <div class="space-y-5 text-xl">
+                    <p><i class="fas fa-phone mr-4 text-pink-300"></i> +971 50 457 3341</p>
+                    <p><i class="fas fa-map-marker-alt mr-4 text-pink-300"></i> Abu Dhabi, United Arab Emirates</p>
+                    <p><i class="fas fa-envelope mr-4 text-pink-300"></i> raghad.jpoor@gmail.com</p>
+                </div>
+            </div>
+            <div class="glass-card p-10" data-aos="fade-left">
+                <h3 class="text-2xl font-bold mb-6 italic text-pink-200">Professional Summary</h3>
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    Accomplished Media Producer and Journalist with over 5 years of experience in radio broadcasting and professional media production. Specialized in crafting compelling narratives and driving impactful content that resonates with diverse demographics. Expert in storytelling, public speaking, and managing high-profile cultural interviews.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-3xl" data-aos="fade-right">Visual Highlights</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <img src="photo1.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up">
+                <img src="photo2.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="100">
+                <img src="photo3.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="200">
+                <img src="photo4.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="300">
+                <img src="photo5.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="400">
+                <img src="photo6.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="500">
+                <img src="photo6.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="500">
+                <img src="photo7.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="500">
+                <img src="photo8.jpg" onclick="openLightbox(this.src)" class="rounded-2xl shadow-xl aspect-square object-cover hover:scale-105 transition-all duration-500 border-2 border-white/5" data-aos="fade-up" data-aos-delay="500">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-3xl" data-aos="fade-right">Language Proficiency</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="lang-star-card" data-aos="zoom-in">
+                    <h4 class="text-2xl font-bold mb-3">Arabic</h4>
+                    <div class="flex justify-center mb-3">
+                        <i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i>
+                    </div>
+                    <p class="text-pink-200 font-bold uppercase tracking-widest text-sm">Native</p>
+                </div>
+                <div class="lang-star-card" data-aos="zoom-in" data-aos-delay="100">
+                    <h4 class="text-2xl font-bold mb-3">Russian</h4>
+                    <div class="flex justify-center mb-3">
+                        <i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-inactive"></i>
+                    </div>
+                    <p class="text-pink-200 font-bold uppercase tracking-widest text-sm">Professional</p>
+                </div>
+                <div class="lang-star-card" data-aos="zoom-in" data-aos-delay="200">
+                    <h4 class="text-2xl font-bold mb-3">English</h4>
+                    <div class="flex justify-center mb-3">
+                        <i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-active"></i><i class="fas fa-star star-inactive"></i><i class="fas fa-star star-inactive"></i>
+                    </div>
+                    <p class="text-pink-200 font-bold uppercase tracking-widest text-sm">Very Good</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-3xl" data-aos="fade-right">Work History</h2>
+            <div class="space-y-10">
+                <div class="glass-card p-10" data-aos="fade-up">
+                    <div class="flex flex-col md:flex-row justify-between mb-6">
+                        <h4 class="text-3xl font-bold text-pink-200">Journalist Reporter & Radio Producer</h4>
+                        <span class="bg-pink-900/40 px-5 py-2 rounded-full border border-pink-500/50 font-bold">2021 — 2025</span>
+                    </div>
+                    <p class="text-xl font-bold text-gray-400 mb-6 italic">Radio Sawt Alshabab | General Authority for Radio and Television</p>
+                    <ul class="list-disc ml-10 space-y-4 text-gray-300 text-lg">
+                        <li>Develops compelling radio content, boosting listener interaction and community ties significantly.</li>
+                        <li>Conducts in-depth interviews and research, producing high-quality content that significantly boosts program ratings.</li>
+                        <li>Coordinates with technical teams to enhance broadcast quality.</li>
+                        <li>Implements new storytelling techniques for diverse demographics.</li>
+                        <li>Maintains accurate program scripts and schedules, ensuring compliance with regulatory guidelines.</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-10" data-aos="fade-up">
+                    <div class="flex flex-col md:flex-row justify-between mb-6">
+                        <h4 class="text-3xl font-bold text-pink-200">Russian Language Educator</h4>
+                        <span class="bg-pink-900/40 px-5 py-2 rounded-full border border-pink-500/50 font-bold">2019 — 2021</span>
+                    </div>
+                    <p class="text-xl font-bold text-gray-400 mb-6 italic">Dream Land Kindergarten & Private Instruction</p>
+                    <ul class="list-disc ml-10 space-y-4 text-gray-300 text-lg">
+                        <li>Taught Russian pronunciation, grammar, and culture for over 30 students.</li>
+                        <li>Facilitated engaging lessons fostering cultural competence and language proficiency.</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-10" data-aos="fade-up">
+                    <div class="flex flex-col md:flex-row justify-between mb-6">
+                        <h4 class="text-3xl font-bold text-pink-200">Marketing & Promotion Specialist</h4>
+                        <span class="bg-pink-900/40 px-5 py-2 rounded-full border border-pink-500/50 font-bold">2017 — 2019</span>
+                    </div>
+                    <p class="text-xl font-bold text-gray-400 mb-6 italic">Henkel</p>
+                    <ul class="list-disc ml-10 space-y-4 text-gray-300 text-lg">
+                        <li>Managed international exhibitions, enhancing brand presence and driving measurable sales growth.</li>
+                        <li>Coordinated with global marketing teams to align local promotions.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="works" class="py-20 px-6 bg-black/40">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="section-header text-3xl" data-aos="fade-right">Media Portfolio</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/ameAjoC9l9Y" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Actor Houssam Al Shah</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Conducted and moderated a professional radio interview with actor Houssam Al Shah on “The Goat” at Al-Hamra Theater in Damascus, delivering culturally insightful and analytically structured coverage.</p>
+                    <a href="https://youtube.com/shorts/ameAjoC9l9Y" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/v_5RohS_wWo" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Director Zain Tayyar</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Conducted and moderated a professional radio interview with director Zain Tayyar of “The Goat” at Al-Hamra Theater in Damascus, exploring the directorial vision and artistic framework within a culturally analytical perspective.</p>
+                    <a href="https://youtube.com/shorts/v_5RohS_wWo" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-horizontal mb-6">
+                        <iframe src="https://www.youtube.com/embed/vd0w-U3XXSE" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Audio Recording: “The Goat”</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Managed and executed professional audio recording for all interviews related to “The Goat”, ensuring optimal sound quality, technical control, and broadcast-ready material suitable for professional archiving.</p>
+                    <a href="https://youtu.be/vd0w-U3XXSE" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch Full Video</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/AlHNAV07als" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Actor Majd Mghammas</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">A professional interview with actor Majd Mghammas discussing his role in “Al-Bab” at Al-Qabbani Theater in Damascus, highlighting character depth and the artistic experience within the play’s dramatic context.</p>
+                    <a href="https://youtube.com/shorts/AlHNAV07als" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/5ehGjeuNez0" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Actress Raghad Salim</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">A journalistic conversation with actress Raghad Salim about her experience in “Al-Bab” at Al-Qabbani Theater in Damascus, focusing on her interpretation of the character, preparation process, and the play’s impact on her theatrical journey.</p>
+                    <a href="https://youtube.com/shorts/5ehGjeuNez0" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-horizontal mb-6">
+                        <iframe src="https://www.youtube.com/embed/3AA541Y1vOE" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Audio Archival: “Al-Bab”</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Delivered clear and precise audio recordings for all interviews related to “Al-Bab” at Al-Qabbani Theater in Damascus, ensuring high sound quality and media-ready archival material.</p>
+                    <a href="https://youtu.be/3AA541Y1vOE" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch Full Video</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/63jYU66rf-k" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Exhibition: “Hattan”</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Media coverage of the dual art exhibition “Hattan” by visual artists Ali Naffanouf and Adnan Ayoub at the Cultural Center in Damascus, highlighting the visual vision and artistic dialogue.</p>
+                    <a href="https://youtube.com/shorts/63jYU66rf-k" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/4PevSXWtwyY" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Director Najdat Anzour</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Professional interview with director Najdat Anzour during the premiere of “The Broken Cross” at Damascus Opera House, discussing directorial vision and thematic messages.</p>
+                    <a href="https://youtube.com/shorts/4PevSXWtwyY" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch Part 1</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/c7qgvX_tMeE" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Art Director Yazan Anzour</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Interview with art director Yazan Najdat Anzour, focusing on the film’s visual identity and cinematic aesthetics supporting its narrative in “The Broken Cross”.</p>
+                    <a href="https://youtube.com/shorts/c7qgvX_tMeE" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch Part 2</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/DOvmdr0oWM8" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Heritage: Nazir Awad</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Interview with Nazir Awad, Director-General of Antiquities and Museums, regarding the creative children’s booklet introducing Syrian heritage at the National Museum of Damascus.</p>
+                    <a href="https://youtube.com/shorts/DOvmdr0oWM8" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6">
+                        <iframe src="https://www.youtube.com/embed/o_SDAON1dyg" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">Reading Challenge Interview</h4>
+                    <p class="text-gray-400 flex-grow text-lg mb-6">Interview with a winning child of the Arab Reading Challenge at Damascus Opera House, highlighting the impact of reading on personal development.</p>
+                    <a href="https://youtube.com/shorts/o_SDAON1dyg" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on YouTube</a>
+                </div>
+
+                <div class="glass-card p-8 flex flex-col" data-aos="fade-up">
+                    <div class="video-container video-vertical mb-6 relative group">
+                        <a href="https://www.instagram.com/reel/C1PmyKPLX_V/?igsh=emo1d21heGJuZmp0" target="_blank" class="block relative overflow-hidden rounded-xl">
+                            <div class="w-full h-[550px] bg-gradient-to-br from-pink-900/40 to-black flex items-center justify-center border border-white/10 group-hover:border-pink-400/50 transition-all duration-500">
+                                <div class="flex flex-col items-center gap-4">
+                                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-full border border-white/20 group-hover:scale-110 group-hover:bg-pink-500/20 transition-all duration-500">
+                                        <i class="fab fa-instagram text-5xl text-white"></i>
+                                    </div>
+                                    <span class="text-white/60 font-bold tracking-widest text-sm uppercase">Click to Play Reel</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                
+                    <h4 class="text-2xl font-bold mb-4 text-pink-200">An awareness campaign</h4>
+                    <div class="text-gray-400 flex-grow text-lg mb-6 leading-relaxed">
+                        <p class="mb-4">An awareness campaign launched by "Bogeyman" Platform under the title #Catalogue, addressing unrealistic beauty standards promoted through social media and their impact on body image and girls’ mental well-being.</p>
+                        
+                        <p class="mb-2">The campaign explored key themes including:</p>
+                        <ul class="list-disc ml-6 mb-4 space-y-1">
+                            <li>Obsession with specific body features</li>
+                            <li>Constant comparison with others</li>
+                            <li>The psychological consequences of unrealistic beauty ideals</li>
+                        </ul>
+                        
+                        <p class="mb-4">The project was implemented with the support of the United Nations Population Fund (UNFPA), in collaboration with Artea Project.</p>
+                        
+                        <div class="border-t border-white/10 pt-4 space-y-1 text-pink-100/70 italic text-base">
+                            <p>Directed by: Sonata Skaf</p>
+                            <p>Produced by: Bogeyman</p>
+                            <p>Executive Producer: Ghaith Sandok</p>
+                            <p>Voice Over: Sonata Skaf</p>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/C1PmyKPLX_V/?igsh=emo1d21heGJuZmp0" target="_blank" class="btn-social block text-center py-4 rounded-xl font-bold">Watch on Instagram</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
+            <div>
+                <h2 class="section-header text-3xl">Education</h2>
+                <div class="space-y-6">
+                    <div class="glass-card edu-card p-8" data-aos="fade-right">
+                        <p class="text-pink-400 font-bold mb-1 uppercase tracking-tighter">Oct 2019 — Jul 2020</p>
+                        <p class="font-black text-2xl text-pink-200 mb-2">BA of Russian Literature</p>
+                        <p class="text-gray-300 text-lg font-semibold">Damascus University, Syria</p>
+                    </div>
+                    <div class="glass-card edu-card p-8" data-aos="fade-right">
+                        <p class="text-pink-400 font-bold mb-1 uppercase tracking-tighter">Oct 2022 — 2024</p>
+                        <p class="font-black text-2xl text-pink-200 mb-2">BA of Media</p>
+                        <p class="text-gray-300 text-lg font-semibold">Damascus Virtual University, Syria</p>
+                    </div>
+                </div>
+
+                <h2 class="section-header text-3xl mt-16">Courses</h2>
+                <div class="space-y-6">
+                    <div class="glass-card edu-card p-8" data-aos="fade-right">
+                        <p class="text-pink-400 font-bold mb-1 uppercase tracking-tighter">Jun 2022 — Jul 2022</p>
+                        <p class="font-black text-xl text-pink-200">Body Language at Alfaisal University</p>
+                    </div>
+                    <div class="glass-card edu-card p-8" data-aos="fade-right">
+                        <p class="text-pink-400 font-bold mb-1 uppercase tracking-tighter">May 2022 — Jul 2022</p>
+                        <p class="font-black text-xl text-pink-200">NLP at Alfaisal University</p>
+                    </div>
+                    <div class="glass-card edu-card p-8" data-aos="fade-right">
+                        <p class="text-pink-400 font-bold mb-1 uppercase tracking-tighter">Apr 2020 — May 2020</p>
+                        <p class="font-black text-xl text-pink-200">I speak Russian at Tomsk State University</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 class="section-header text-3xl">Professional Skills</h2>
+                <div class="flex flex-wrap gap-4">
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Storytelling & Scriptwriting</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Radio Broadcasting</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Public Speaking</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Content Strategy</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Russian Translation</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Audio Editing</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Cultural Journalism</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Interview Moderation</span>
+                    <span class="bg-white/5 px-6 py-3 rounded-xl font-bold border border-white/10 text-lg">Media Production</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 text-center px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="section-header text-3xl" data-aos="zoom-in">Connect With Me</h2>
+            <div class="flex flex-wrap justify-center gap-8 mt-12">
+                <a href="https://wa.me/971504573341" class="btn-social p-8 rounded-3xl w-48 flex flex-col items-center gap-3">
+                    <i class="fab fa-whatsapp text-5xl text-green-400"></i>
+                    <span class="font-bold text-xl">WhatsApp</span>
+                </a>
+                <a href="https://www.instagram.com/raghad.jabour" class="btn-social p-8 rounded-3xl w-48 flex flex-col items-center gap-3">
+                    <i class="fab fa-instagram text-5xl text-pink-400"></i>
+                    <span class="font-bold text-xl">Instagram</span>
+                </a>
+            </div>
+            <div class="mt-20" data-aos="flip-up">
+                <a href="CV.pdf" download class="nav-custom text-white px-14 py-6 rounded-full text-2xl font-black border-2 border-pink-200 hover:scale-110 transition shadow-2xl inline-block">
+                    DOWNLOAD FULL CV <i class="fas fa-file-download ml-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-gray-600 font-bold border-t border-white/5">
+        <p>RAGHAD JABBOUR | 2026  </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1200, once: false });
+        function openLightbox(src) {
+            const lb = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lightbox-img');
+            lbImg.src = src;
+            lb.style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
